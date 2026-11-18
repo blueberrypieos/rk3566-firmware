@@ -1,0 +1,2 @@
+source-ships-excluded-file dts/* [debian/copyright:*]
+superfluous-file-pattern debian/build/obj/rockchip/rk3566-anbernic-rg353v.dtb [debian/copyright:*]

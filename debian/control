@@ -1,0 +1,22 @@
+Source: rk3566-firmware
+Section: admin
+Priority: optional
+Maintainer: Maxwell <maxwell@blueberrypieos.com>
+Build-Depends: pietoolchain-host (>= 0.3.0), pietoolchain-sdk (>= 0.2.0), device-tree-compiler
+Standards-Version: 4.7.3
+Homepage: https://github.com/blueberrypieos/rk3566-firmware
+Vcs-Git: https://github.com/blueberrypieos/rk3566-firmware.git -b blueberry-pie-os/latest
+Vcs-Browser: https://github.com/blueberrypieos/rk3566-firmware
+Rules-Requires-Root: no
+
+Package: rk3566-firmware
+Architecture: darwin-arm64
+Depends: base-files (>= 4)
+Description: RK3566 DDR init firmware and the Anbernic RG353V device tree
+ Rockchip's DDR init firmware for the RK3566, in /usr/lib/rk3566-firmware.
+ The U-Boot image for the RK3566 includes it. The Rockchip firmware is
+ non-free.
+ .
+ The Anbernic RG353V's device tree, built from the mainline Linux device
+ tree sources, in /usr/lib/blueberry-pie-os/boot/rockchip.
+ blueberry-pie-os-update-boot copies it to the FAT boot partition.

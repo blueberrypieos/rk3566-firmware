@@ -1,0 +1,7 @@
+rk3566-firmware (1.26+git20260626.3e288fe+ds1-1) blueberry-pie-os; urgency=medium
+
+  * Rockchip's RK3566 DDR init firmware 1.26, from rkbin at 3e288fe.
+  * The Anbernic RG353V device tree from the Linux 7.3 device tree sources.
+  * The source package keeps only the files the build reads.
+
+ -- Maxwell <maxwell@blueberrypieos.com>  Wed, 18 Nov 2026 20:00:00 +0000
