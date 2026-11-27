@@ -1,1 +1,3 @@
 debian/build/obj/rockchip/rk3566-anbernic-rg353v.dtb
+debian/build/obj/rockchip/rk3566-anbernic-rg353v-panels.dtso
+debian/build/obj/rockchip/rk3566-anbernic-rg353v-panels.dtbo

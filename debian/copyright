@@ -2,6 +2,7 @@ Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: rk3566-firmware
 Source: https://github.com/rockchip-linux/rkbin/tree/3e288fe814e059dd06833495f845cab04ac20a5c
  https://git.kernel.org/pub/scm/linux/kernel/git/devicetree/devicetree-rebasing.git/tree/?h=v7.3-dts
+ https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/?h=v7.3
 Disclaimer: bin/rk35/rk3566_ddr_1056MHz_v1.26.bin is non-free firmware.
  Its licence forbids reverse engineering. It is shipped unmodified, with
  its notice.
@@ -33,6 +34,11 @@ Files-Included-dts:
  src/arm64/rockchip/rk3568-pinctrl.dtsi
  src/arm64/rockchip/rk356x-base.dtsi
  src/arm64/rockchip/rockchip-pinconf.dtsi
+Files-Excluded-panel: *
+Files-Included-panel:
+ COPYING
+ drivers/gpu/drm/panel/panel-sitronix-st7703.c
+ drivers/gpu/drm/panel/panel-newvision-nv3051d.c
 
 Files: LICENSE
  bin/rk35/rk3566_ddr_1056MHz_v1.26.bin
@@ -88,6 +94,7 @@ Copyright: 2015 Samsung Electronics Co., Ltd.
 License: GPL-2.0-only OR BSD-2-Clause
 
 Files: dts/COPYING
+ panel/COPYING
 Copyright: The Linux kernel authors
 License: GPL-2.0-only with Linux-syscall-note exception
 
@@ -95,6 +102,15 @@ Files: dts/include/dt-bindings/input/linux-event-codes.h
 Copyright: 1999-2002 Vojtech Pavlik
  2015 Hans de Goede <hdegoede@redhat.com>
 License: GPL-2.0-only with Linux-syscall-note exception
+
+Files: panel/drivers/gpu/drm/panel/panel-sitronix-st7703.c
+Copyright: Purism SPC 2019
+License: GPL-2.0-only
+
+Files: panel/drivers/gpu/drm/panel/panel-newvision-nv3051d.c
+Copyright: 2022 Chris Morgan
+ Theobroma Systems 2020
+License: GPL-2.0-only
 
 Files: debian/*
 Copyright: 2026 The Blueberry Pie OS Authors
@@ -111,6 +127,13 @@ Copyright: 2013 MundoReader S.L.
  1999-2002 Vojtech Pavlik
  2015 Hans de Goede <hdegoede@redhat.com>
  The Linux kernel authors
+License: GPL-2.0-only
+
+Files: debian/build/obj/rockchip/rk3566-anbernic-rg353v-panels.dtso
+ debian/build/obj/rockchip/rk3566-anbernic-rg353v-panels.dtbo
+Copyright: Purism SPC 2019
+ 2022 Chris Morgan
+ Theobroma Systems 2020
 License: GPL-2.0-only
 
 License: GPL-2.0-only

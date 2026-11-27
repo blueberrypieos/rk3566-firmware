@@ -1,3 +1,10 @@
+rk3566-firmware (1.26+git20260626.3e288fe.1+ds1-1) blueberry-pie-os; urgency=medium
+
+  * The Anbernic RG353V's panel data overlay for its two panels.
+  * Init lists and modes from Linux 7.3's panel drivers.
+
+ -- Maxwell <maxwell@blueberrypieos.com>  Thu, 26 Nov 2026 11:43:18 +0000
+
 rk3566-firmware (1.26+git20260626.3e288fe+ds1-1) blueberry-pie-os; urgency=medium
 
   * Rockchip's RK3566 DDR init firmware 1.26, from rkbin at 3e288fe.

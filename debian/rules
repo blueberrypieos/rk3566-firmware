@@ -9,6 +9,8 @@ BOOT := usr/lib/blueberry-pie-os/boot
 DDR := rk3566_ddr_1056MHz_v1.26.bin
 DTBS := rockchip/rk3566-anbernic-rg353v
 DTS := dts
+PANELS := rockchip/rk3566-anbernic-rg353v-panels
+PANEL := panel/drivers/gpu/drm/panel
 DTC_FLAGS := -Wno-unit_address_vs_reg -Wno-unit_address_format -Wno-avoid_unnecessary_addr_size \
 	-Wno-alias_paths -Wno-simple_bus_reg -Wno-unique_unit_address -Wno-pci_device_reg
 
@@ -19,8 +21,16 @@ $(OBJ)/%.dtb: $(DTS)/src/arm64/%.dts
 	PATH=$(HOST_PATH) dtc -O dtb -o $@ -b 0 -i $(DTS)/src/arm64 $(DTC_FLAGS) $@.tmp
 	rm -f $@.tmp
 
-install: $(DTBS:%=$(OBJ)/%.dtb)
+$(OBJ)/$(PANELS).dtso: debian/mkpanels.py $(PANEL)/panel-sitronix-st7703.c \
+	$(PANEL)/panel-newvision-nv3051d.c $(OBJ)/rockchip/rk3566-anbernic-rg353v.dtb
+	PATH=$(HOST_PATH) python3 -I $^ > $@
+
+$(OBJ)/%.dtbo: $(OBJ)/%.dtso
+	PATH=$(HOST_PATH) dtc -@ -I dts -O dtb -o $@ $<
+
+install: $(DTBS:%=$(OBJ)/%.dtb) $(OBJ)/$(PANELS).dtbo
 	set -e; for d in $(DTBS); do install -D -m 644 $(OBJ)/$$d.dtb $(ROOT)/$(BOOT)/$$d.dtb; done
+	install -D -m 644 $(OBJ)/$(PANELS).dtbo $(ROOT)/$(BOOT)/$(PANELS).dtbo
 	install -D -m 644 bin/rk35/$(DDR) $(ROOT)/usr/lib/rk3566-firmware/$(DDR)
 	install -D -m 755 debian/rk3566-firmware.postinst $(ROOT)/DEBIAN/postinst
 
